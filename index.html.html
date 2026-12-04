@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Academy | Learn Skills That Pay</title>
+  <meta name="description" content="Smart Academy: Web Development, Graphic Design, AI and Freelancing courses. Check eligibility and calculate fees online.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Smart<span>Academy</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+    <nav id="nav">
+      <a href="#courses">Courses</a>
+      <a href="#eligibility">Eligibility</a>
+      <a href="#fees">Fees</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn">Dark mode</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Learn a skill. Earn from it in months.</h1>
+        <p>Practical, project-based courses in web development, design, AI and freelancing. Check if you qualify and see your exact fee in under a minute.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#eligibility">Check eligibility</a>
+          <a class="btn btn-ghost" href="#fees">Calculate fee</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <img class="hero-img" src="images/hero.svg" alt="Student learning web development on a laptop" width="600" height="420">
+        <ul class="hero-stats">
+          <li><strong>4</strong> career courses</li>
+          <li><strong>Rs. 3,500</strong> starting fee per month</li>
+          <li><strong>10%</strong> off on 6+ months</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="courses" class="section">
+      <h2>Our courses</h2>
+      <div class="grid">
+        <article class="card"><h3>Web Development</h3><p>HTML, CSS, JavaScript and real client-style projects.</p><p class="price">Rs. 5,000 / month</p></article>
+        <article class="card"><h3>Graphic Design</h3><p>Logos, social media posts and brand kits with industry tools.</p><p class="price">Rs. 4,000 / month</p></article>
+        <article class="card"><h3>AI Course</h3><p>Prompting, automation and building small AI-powered tools.</p><p class="price">Rs. 7,000 / month</p></article>
+        <article class="card"><h3>Freelancing</h3><p>Build a profile, win your first client and price your work.</p><p class="price">Rs. 3,500 / month</p></article>
+      </div>
+    </section>
+
+    <section id="eligibility" class="section tinted">
+      <div class="panel-wrap">
+        <div>
+          <h2>Admission eligibility checker</h2>
+          <p class="lead">Enter your last exam result to see your admission status.</p>
+          <ul class="rules">
+            <li><b>70% and above:</b> direct admission</li>
+            <li><b>50% to 69%:</b> eligible, counselling recommended</li>
+            <li><b>Below 50%:</b> contact an admission counsellor</li>
+          </ul>
+        </div>
+        <form id="eligForm" class="panel" novalidate>
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="e.g. Ayesha Khan" autocomplete="name">
+          <small class="error" id="nameErr"></small>
+
+          <label for="marks">Marks (%)</label>
+          <input id="marks" type="number" step="0.01" placeholder="e.g. 65" inputmode="decimal">
+          <small class="error" id="marksErr"></small>
+
+          <label for="course">Course</label>
+          <select id="course"></select>
+          <small class="error" id="courseErr"></small>
+
+          <button class="btn" type="submit">Check eligibility</button>
+          <div id="eligResult" class="result" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="fees" class="section">
+      <div class="panel-wrap">
+        <div>
+          <h2>Fee calculator</h2>
+          <p class="lead">Longer enrolment, bigger saving.</p>
+          <ul class="rules">
+            <li><b>1 to 2 months:</b> no discount</li>
+            <li><b>3 to 5 months:</b> 5% off</li>
+            <li><b>6+ months:</b> 10% off</li>
+          </ul>
+        </div>
+        <form id="feeForm" class="panel" novalidate>
+          <label for="feeCourse">Course</label>
+          <select id="feeCourse"></select>
+          <small class="error" id="feeCourseErr"></small>
+
+          <label for="months">Duration (months)</label>
+          <input id="months" type="number" min="1" step="1" placeholder="e.g. 6" inputmode="numeric">
+          <small class="error" id="monthsErr"></small>
+
+          <button class="btn" type="submit">Calculate fee</button>
+
+          <div id="feeResult" class="result" hidden>
+            <table>
+              <tr><td>Original fee</td><td id="rOriginal"></td></tr>
+              <tr><td id="rDiscLabel">Discount</td><td id="rDiscount"></td></tr>
+              <tr class="total"><td>Final fee</td><td id="rFinal"></td></tr>
+            </table>
+            <button type="button" class="btn btn-ghost" id="printBtn">Print fee summary</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="section tinted">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Do I need prior experience?</summary><p>No. All courses start from the basics and move to projects.</p></details>
+        <details><summary>What if my marks are below 50%?</summary><p>Please contact our admission counsellor. We review each case individually.</p></details>
+        <details><summary>Can I pay monthly?</summary><p>Yes. Fees are per month, and choosing a longer duration gives you a discount.</p></details>
+        <details><summary>Are classes online or on campus?</summary><p>Both options are available. Ask the counsellor for the next batch timing.</p></details>
+      </div>
+    </section>
+    <section id="contact" class="section">
+      <div class="panel-wrap">
+        <div>
+          <h2>Contact us</h2>
+          <p class="lead">Talk to our admission counsellor or send us an inquiry.</p>
+          <ul class="contact-list">
+            <li><span>Counselling (call)</span><a href="tel:+923071030577">0307 1030577</a></li>
+            <li><span>Counselling (WhatsApp)</span><a href="https://wa.me/923071030577" target="_blank" rel="noopener">Chat with a counsellor</a></li>
+            <li><span>Email for inquiries</span><a href="mailto:shahana.samar.business@gmail.com">shahana.samar.business@gmail.com</a></li>
+            <li><span>Counselling hours</span>Mon to Sat, 10:00 am to 6:00 pm</li>
+          </ul>
+        </div>
+        <form id="contactForm" class="panel" novalidate>
+          <label for="cName">Your name</label>
+          <input id="cName" type="text" placeholder="e.g. Ayesha Khan" autocomplete="name">
+          <small class="error" id="cNameErr"></small>
+
+          <label for="cPhone">Phone number</label>
+          <input id="cPhone" type="tel" placeholder="e.g. 0300 1234567" autocomplete="tel">
+          <small class="error" id="cPhoneErr"></small>
+
+          <label for="cMsg">Your inquiry</label>
+          <textarea id="cMsg" rows="4" placeholder="Tell us which course you are interested in"></textarea>
+          <small class="error" id="cMsgErr"></small>
+
+          <button class="btn" type="submit">Send inquiry by email</button>
+          <div id="contactResult" class="result" role="status" aria-live="polite" hidden>Your email app should open with the message ready to send. If it does not, write to <a href="mailto:shahana.samar.business@gmail.com">shahana.samar.business@gmail.com</a>.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Inquiries: <a href="mailto:shahana.samar.business@gmail.com">shahana.samar.business@gmail.com</a></p>
+    <p>&copy; <span id="year"></span> Smart Academy. All rights reserved.</p>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/923071030577?text=Hello%20Smart%20Academy%2C%20I%20want%20admission%20details" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
